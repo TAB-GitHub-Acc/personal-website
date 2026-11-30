@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thijs van de Belt</title>
+    <meta
+      name="description"
+      content="Thijs van de Belt. Finance, Advice and Data Analytics student at Hogeschool Rotterdam, interested in investing and staying active."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/profile.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="wordmark" id="nav-wordmark">Thijs van de Belt</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#education" class="nav-link">Education</a>
+          <a href="#investing" class="nav-link">Investing</a>
+          <a href="#connect" class="nav-link">Connect</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <!-- Intro -->
+      <section class="hero" aria-labelledby="hero-name">
+        <div class="hero-photo-wrap">
+          <img
+            id="hero-photo"
+            class="hero-photo"
+            src="assets/thijs.jpg"
+            alt="Portrait of Thijs van de Belt"
+          />
+        </div>
+        <div class="hero-body">
+          <h1 class="hero-name" id="hero-name">Thijs van de Belt</h1>
+          <p class="hero-context" id="hero-context">
+            Rotterdam, NL · Currently in Riga for Erasmus Business Week
+          </p>
+          <p class="hero-intro" id="hero-intro">
+            I study Finance, Advice and Data Analytics at Hogeschool Rotterdam. I spend a lot of my free time learning about investing, and I'm always happy to meet new people and chat.
+          </p>
+          <div class="hero-actions">
+            <a
+              id="hero-primary-cta"
+              class="btn btn-primary"
+              href="https://www.linkedin.com/in/thijs-van-de-belt-29b0bb382/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span id="hero-primary-cta-label">Connect on LinkedIn</span>
+            </a>
+            <a id="hero-secondary-cta" class="btn btn-text" href="#connect">Say hi</a>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- Education -->
+      <section id="education" class="section-block" aria-labelledby="education-degree">
+        <p class="section-label" id="education-label">Education</p>
+        <div class="editorial-card">
+          <h2 class="section-heading" id="education-degree">
+            Finance, Advice and Data Analytics
+          </h2>
+          <p class="education-meta" id="education-meta">
+            Bachelor's degree · Hogeschool Rotterdam (Rotterdam University of Applied Sciences)
+          </p>
+          <p class="section-copy" id="education-description">
+            My study program combines financial advice with data analytics, focusing on how to turn numbers into practical financial decisions.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interests: Investing first, Gym understated -->
+      <section id="investing" class="section-block" aria-labelledby="investing-heading">
+        <p class="section-label" id="investing-label">Main interest</p>
+        <article class="editorial-card investing-card">
+          <h2 class="section-heading" id="investing-heading">Investing</h2>
+          <p class="section-copy" id="investing-description">
+            Investing is what I enjoy spending most of my free time on. I like following the financial markets, learning how businesses work, and connecting what I study in Finance, Advice and Data Analytics to real-world investing.
+          </p>
+          <p class="investing-topics" id="investing-topics"></p>
+        </article>
+
+        <aside class="aside-note" aria-label="Other interest">
+          <span class="aside-label" id="other-label">Outside of finance</span>
+          <p class="aside-copy" id="other-description">
+            When I'm not studying or looking at the markets, I like going to the gym to stay active.
+          </p>
+        </aside>
+      </section>
+
+      <hr class="section-rule" />
+
+      <!-- Connect -->
+      <section id="connect" class="section-block connect-block" aria-labelledby="connect-heading">
+        <h2 class="section-heading" id="connect-heading">Say hi</h2>
+        <p class="section-copy" id="connect-description">
+          Always happy to talk about investing, my studies, or anything during Business Week. Feel free to send me a message on LinkedIn.
+        </p>
+        <div class="connect-actions">
+          <a
+            id="connect-linkedin"
+            class="btn btn-primary"
+            href="https://www.linkedin.com/in/thijs-van-de-belt-29b0bb382/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Connect on LinkedIn
+          </a>
+          <button type="button" class="btn btn-secondary" id="copy-link-btn">
+            Copy LinkedIn link
+          </button>
+          <button type="button" class="btn btn-secondary" id="qr-btn" aria-haspopup="dialog">
+            QR code
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <span id="footer-note">Thijs van de Belt · Rotterdam</span>
+    </footer>
+
+    <!-- Quiet Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- QR Code Modal -->
+    <div id="qr-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" hidden>
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="qr-close-btn" aria-label="Close QR dialog">
+          &times;
+        </button>
+        <h3 class="modal-title" id="qr-modal-title">LinkedIn QR code</h3>
+        <p class="modal-desc">Scan to open Thijs van de Belt's LinkedIn profile.</p>
+        <div class="qr-frame">
+          <img id="qr-image" alt="QR code for Thijs van de Belt's LinkedIn profile" />
+          <p id="qr-fallback" class="qr-fallback" hidden></p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
