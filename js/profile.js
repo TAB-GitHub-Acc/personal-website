@@ -30,8 +30,10 @@ window.PROFILE = {
   },
   otherInterest: {
     label: "Outside of finance",
+    heading: "Going to the gym",
     description:
-      "When I'm not studying or looking at the markets, I like going to the gym to stay active."
+      "When I'm not studying or looking at the markets, I like going to the gym to stay active.",
+    topics: ["Strength training", "Staying active"]
   },
   contact: {
     heading: "Say hi",

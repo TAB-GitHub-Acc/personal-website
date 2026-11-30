@@ -52,7 +52,19 @@
   }
 
   setText("other-label", profile.otherInterest.label);
+  setText("other-heading", profile.otherInterest.heading);
   setText("other-description", profile.otherInterest.description);
+
+  var otherTopicsList = document.getElementById("other-topics");
+  if (otherTopicsList && Array.isArray(profile.otherInterest.topics)) {
+    otherTopicsList.innerHTML = "";
+    profile.otherInterest.topics.forEach(function (topic) {
+      var li = document.createElement("li");
+      li.className = "topic-item";
+      li.textContent = topic;
+      otherTopicsList.appendChild(li);
+    });
+  }
 
   // Connect
   setText("connect-heading", profile.contact.heading);
