@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
@@ -33,19 +33,21 @@
     <main id="top" class="container">
       <!-- Intro -->
       <section class="hero" aria-labelledby="hero-name">
-        <div class="hero-photo-wrap">
-          <img
-            id="hero-photo"
-            class="hero-photo"
-            src="assets/thijs.jpg"
-            alt="Portrait of Thijs van de Belt"
-          />
+        <div class="hero-photo-frame">
+          <div class="hero-photo-wrap">
+            <img
+              id="hero-photo"
+              class="hero-photo"
+              src="assets/thijs.jpg"
+              alt="Portrait of Thijs van de Belt"
+            />
+          </div>
         </div>
         <div class="hero-body">
-          <h1 class="hero-name" id="hero-name">Thijs van de Belt</h1>
           <p class="hero-context" id="hero-context">
             Rotterdam, NL · Currently in Riga for Erasmus Business Week
           </p>
+          <h1 class="hero-name" id="hero-name">Thijs van de Belt</h1>
           <p class="hero-intro" id="hero-intro">
             I study Finance, Advice and Data Analytics at Hogeschool Rotterdam. I spend a lot of my free time learning about investing, and I'm always happy to meet new people and chat.
           </p>
@@ -58,6 +60,9 @@
               rel="noopener noreferrer"
             >
               <span id="hero-primary-cta-label">Connect on LinkedIn</span>
+              <svg class="btn-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </a>
             <a id="hero-secondary-cta" class="btn btn-text" href="#connect">Say hi</a>
           </div>
@@ -67,70 +72,104 @@
       <hr class="section-rule" />
 
       <!-- Education -->
-      <section id="education" class="section-block" aria-labelledby="education-degree">
-        <p class="section-label" id="education-label">Education</p>
-        <div class="editorial-card">
-          <h2 class="section-heading" id="education-degree">
-            Finance, Advice and Data Analytics
-          </h2>
-          <p class="education-meta" id="education-meta">
-            Bachelor's degree · Hogeschool Rotterdam (Rotterdam University of Applied Sciences)
-          </p>
-          <p class="section-copy" id="education-description">
-            My study program combines financial advice with data analytics, focusing on how to turn numbers into practical financial decisions.
-          </p>
+      <section id="education" class="editorial-row" aria-labelledby="education-degree">
+        <div class="editorial-rail">
+          <span class="section-index">01</span>
+          <p class="section-label" id="education-label">Education</p>
+        </div>
+        <div class="editorial-content">
+          <div class="editorial-card">
+            <h2 class="section-heading" id="education-degree">
+              Finance, Advice and Data Analytics
+            </h2>
+            <p class="education-meta" id="education-meta">
+              Bachelor's degree · Hogeschool Rotterdam (Rotterdam University of Applied Sciences)
+            </p>
+            <p class="section-copy" id="education-description">
+              My study program combines financial advice with data analytics, focusing on how to turn numbers into practical financial decisions.
+            </p>
+          </div>
         </div>
       </section>
 
-      <!-- Interests: Investing first, Gym understated -->
-      <section id="investing" class="section-block" aria-labelledby="investing-heading">
-        <p class="section-label" id="investing-label">Main interest</p>
-        <article class="editorial-card investing-card">
-          <h2 class="section-heading" id="investing-heading">Investing</h2>
-          <p class="section-copy" id="investing-description">
-            Investing is what I enjoy spending most of my free time on. I like following the financial markets, learning how businesses work, and connecting what I study in Finance, Advice and Data Analytics to real-world investing.
-          </p>
-          <p class="investing-topics" id="investing-topics"></p>
-        </article>
+      <hr class="section-rule" />
 
-        <aside class="aside-note" aria-label="Other interest">
-          <span class="aside-label" id="other-label">Outside of finance</span>
-          <p class="aside-copy" id="other-description">
-            When I'm not studying or looking at the markets, I like going to the gym to stay active.
-          </p>
-        </aside>
+      <!-- Interests: Investing first, Gym understated -->
+      <section id="investing" class="editorial-row" aria-labelledby="investing-heading">
+        <div class="editorial-rail">
+          <span class="section-index">02</span>
+          <p class="section-label" id="investing-label">Main interest</p>
+        </div>
+        <div class="editorial-content">
+          <article class="editorial-card editorial-card--featured">
+            <h2 class="section-heading" id="investing-heading">Investing</h2>
+            <p class="section-copy" id="investing-description">
+              Investing is what I enjoy spending most of my free time on. I like following the financial markets, learning how businesses work, and connecting what I study in Finance, Advice and Data Analytics to real-world investing.
+            </p>
+            <ul class="topic-list" id="investing-topics" aria-label="Investing focus areas"></ul>
+          </article>
+
+          <aside class="aside-note" aria-label="Other interest">
+            <span class="aside-label" id="other-label">Outside of finance</span>
+            <p class="aside-copy" id="other-description">
+              When I'm not studying or looking at the markets, I like going to the gym to stay active.
+            </p>
+          </aside>
+        </div>
       </section>
 
       <hr class="section-rule" />
 
       <!-- Connect -->
-      <section id="connect" class="section-block connect-block" aria-labelledby="connect-heading">
-        <h2 class="section-heading" id="connect-heading">Say hi</h2>
-        <p class="section-copy" id="connect-description">
-          Always happy to talk about investing, my studies, or anything during Business Week. Feel free to send me a message on LinkedIn.
-        </p>
-        <div class="connect-actions">
-          <a
-            id="connect-linkedin"
-            class="btn btn-primary"
-            href="https://www.linkedin.com/in/thijs-van-de-belt-29b0bb382/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Connect on LinkedIn
-          </a>
-          <button type="button" class="btn btn-secondary" id="copy-link-btn">
-            Copy LinkedIn link
-          </button>
-          <button type="button" class="btn btn-secondary" id="qr-btn" aria-haspopup="dialog">
-            QR code
-          </button>
+      <section id="connect" class="editorial-row" aria-labelledby="connect-heading">
+        <div class="editorial-rail">
+          <span class="section-index">03</span>
+          <p class="section-label">Contact</p>
+        </div>
+        <div class="editorial-content">
+          <div class="connect-block">
+            <h2 class="section-heading" id="connect-heading">Say hi</h2>
+            <p class="section-copy" id="connect-description">
+              Always happy to talk about investing, my studies, or anything during Business Week. Feel free to send me a message on LinkedIn.
+            </p>
+            <div class="connect-actions">
+              <a
+                id="connect-linkedin"
+                class="btn btn-primary"
+                href="https://www.linkedin.com/in/thijs-van-de-belt-29b0bb382/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span id="connect-linkedin-label">Connect on LinkedIn</span>
+                <svg class="btn-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn-secondary" id="copy-link-btn">
+                <svg class="btn-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M10.5 5.5V3.8C10.5 3.08 9.92 2.5 9.2 2.5H3.8C3.08 2.5 2.5 3.08 2.5 3.8V9.2C2.5 9.92 3.08 10.5 3.8 10.5H5.5" stroke="currentColor" stroke-width="1.4"/>
+                </svg>
+                <span id="copy-link-label">Copy LinkedIn link</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="qr-btn" aria-haspopup="dialog">
+                <svg class="btn-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="2.2" y="2.2" width="4.4" height="4.4" rx="0.8" stroke="currentColor" stroke-width="1.4"/>
+                  <rect x="9.4" y="2.2" width="4.4" height="4.4" rx="0.8" stroke="currentColor" stroke-width="1.4"/>
+                  <rect x="2.2" y="9.4" width="4.4" height="4.4" rx="0.8" stroke="currentColor" stroke-width="1.4"/>
+                  <path d="M9.5 9.5H11.5V11.5H9.5V9.5ZM12 12H13.8V13.8H12V12ZM12 9.5H13.8M9.5 13.8H11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                <span id="qr-btn-label">QR code</span>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="container site-footer">
       <span id="footer-note">Thijs van de Belt · Rotterdam</span>
+      <a href="#top" class="footer-top">Back to top</a>
     </footer>
 
     <!-- Quiet Toast -->

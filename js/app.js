@@ -39,7 +39,17 @@
   setText("investing-label", profile.investing.label);
   setText("investing-heading", profile.investing.heading);
   setText("investing-description", profile.investing.description);
-  setText("investing-topics", profile.investing.topics.join(" · "));
+
+  var topicsList = document.getElementById("investing-topics");
+  if (topicsList && Array.isArray(profile.investing.topics)) {
+    topicsList.innerHTML = "";
+    profile.investing.topics.forEach(function (topic) {
+      var li = document.createElement("li");
+      li.className = "topic-item";
+      li.textContent = topic;
+      topicsList.appendChild(li);
+    });
+  }
 
   setText("other-label", profile.otherInterest.label);
   setText("other-description", profile.otherInterest.description);
@@ -47,7 +57,7 @@
   // Connect
   setText("connect-heading", profile.contact.heading);
   setText("connect-description", profile.contact.description);
-  setText("connect-linkedin", profile.contact.primaryLabel);
+  setText("connect-linkedin-label", profile.contact.primaryLabel);
 
   var linkedinLinks = [
     document.getElementById("hero-primary-cta"),
@@ -96,17 +106,20 @@
   }
 
   var copyLinkBtn = document.getElementById("copy-link-btn");
+  var copyLinkLabel = document.getElementById("copy-link-label");
   var copyResetTimer = null;
-  if (copyLinkBtn) {
-    copyLinkBtn.textContent = profile.contact.copyLabel;
+  if (copyLinkBtn && copyLinkLabel) {
+    copyLinkLabel.textContent = profile.contact.copyLabel;
     copyLinkBtn.addEventListener("click", function () {
       copyText(profile.contact.linkedinUrl)
         .then(function () {
-          copyLinkBtn.textContent = "Copied!";
+          copyLinkLabel.textContent = "Copied!";
+          copyLinkBtn.classList.add("is-copied");
           showToast("LinkedIn link copied");
           if (copyResetTimer) clearTimeout(copyResetTimer);
           copyResetTimer = setTimeout(function () {
-            copyLinkBtn.textContent = profile.contact.copyLabel;
+            copyLinkLabel.textContent = profile.contact.copyLabel;
+            copyLinkBtn.classList.remove("is-copied");
           }, 2200);
         })
         .catch(function () {
@@ -117,14 +130,15 @@
 
   // QR Modal
   var qrBtn = document.getElementById("qr-btn");
+  var qrBtnLabel = document.getElementById("qr-btn-label");
   var qrBackdrop = document.getElementById("qr-modal");
   var qrImage = document.getElementById("qr-image");
   var qrFallback = document.getElementById("qr-fallback");
   var qrCloseBtn = document.getElementById("qr-close-btn");
   var lastFocused = null;
 
-  if (qrBtn) {
-    qrBtn.textContent = profile.contact.qrLabel;
+  if (qrBtnLabel) {
+    qrBtnLabel.textContent = profile.contact.qrLabel;
   }
 
   function openQrModal() {
